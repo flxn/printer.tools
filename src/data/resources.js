@@ -201,7 +201,7 @@ export const resources = [
     icon: '/icons/gridbox-pro.png',
     screenshot: '/screenshots/gridbox-pro.webp',
     website: 'https://gridboxpro.com',
-    price: 'Free to try, $150 once unlocks export',
+    price: 'Free while in early access',
     platforms: ['Windows', 'macOS'],
     tags: ['Gridfinity', 'Shadowbox', 'Generator', 'Organization', 'Workshop']
   },

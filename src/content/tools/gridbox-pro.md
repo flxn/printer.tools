@@ -1,6 +1,6 @@
 ## Gridbox Pro: Gridfinity Bins, Baseplates and Shadowboxes From a Photo
 
-Gridbox Pro is a desktop app for Mac and Windows that designs Gridfinity bins, baseplates sized to your drawer, and shadowboxes traced from a photo of your tools. Try it free with no time limit and design as much as you like, then $150 once unlocks exporting STL and 3MF.
+Gridbox Pro is a desktop app for Mac and Windows that designs Gridfinity bins, baseplates sized to your drawer, and shadowboxes traced from a photo of your tools. Free while it's in early access, with exporting STL and 3MF included and no account needed.
 
 ### Highlights
 - Photograph a tool next to the printed scaler tile, and it traces at its real size
