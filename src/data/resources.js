@@ -220,6 +220,20 @@ export const resources = [
     tags: ['Filament', 'Colors', 'Catalog', 'Palette', 'Color Matching']
   },
   {
+    id: 'layer-lookup',
+    name: 'Layer Lookup',
+    slug: 'layer-lookup',
+    category: 'Tools',
+    description: 'Compare filament colors, material properties and print settings across brands. Use empty spool weights to estimate how much filament you have left.',
+    shortDescription: 'Compare filaments and check how much is left on a spool',
+    icon: '/icons/layer-lookup.svg',
+    screenshot: '/screenshots/layer-lookup.jpg',
+    website: 'https://layerlookup.com/',
+    price: 'Free',
+    platforms: ['Web'],
+    tags: ['Filament', 'Colors', 'Color Matching', 'Materials', 'Calculator']
+  },
+  {
     id: 'stlgears',
     name: 'STL Gears',
     slug: 'stlgears',
@@ -234,6 +248,20 @@ export const resources = [
     tags: ['Gears', 'Mechanical', 'Engineering', 'Functional']
   },
   {
+    id: 'ratiolab',
+    name: 'RatioLab',
+    slug: 'ratiolab',
+    category: 'Tools',
+    description: 'Design gears and gearboxes, preview their motion in 3D and export STL files for printing or STEP files for further editing in CAD.',
+    shortDescription: 'Design gearboxes and preview how the gears move',
+    icon: '/icons/ratiolab.png',
+    screenshot: '/screenshots/ratiolab.jpg',
+    website: 'https://ratiolab.dev/app/',
+    price: 'Free',
+    platforms: ['Web', 'Windows', 'macOS', 'Linux'],
+    tags: ['Gears', 'Mechanical', 'Engineering', 'Parametric', 'STEP', 'STL', 'Open Source']
+  },
+  {
     id: 'itslitho',
     name: 'ItsLitho',
     slug: 'itslitho',
@@ -246,6 +274,20 @@ export const resources = [
     price: 'Free',
     platforms: ['Web'],
     tags: ['Lithophane', 'Photos', 'Art', 'Gifts']
+  },
+  {
+    id: 'kromacut',
+    name: 'Kromacut',
+    slug: 'kromacut',
+    category: 'Tools',
+    description: 'Turn photos and artwork into multicolor 3D prints. Choose filaments, preview the color layers and export an STL or 3MF with a filament swap plan.',
+    shortDescription: 'Turn images into multicolor prints with filament swaps',
+    icon: '/icons/kromacut.png',
+    screenshot: '/screenshots/kromacut.jpg',
+    website: 'https://kromacut.com/',
+    price: 'Free',
+    platforms: ['Web', 'Windows', 'macOS', 'Linux'],
+    tags: ['Photos', 'Art', 'Filament', 'Multicolor', 'STL', '3MF', 'Open Source']
   },
   {
     id: 'fullcontrol',
@@ -546,6 +588,20 @@ export const resources = [
     price: 'Free',
     platforms: ['Web'],
     tags: ['CAD', 'Models', 'Engineering', 'Professional', 'Library']
+  },
+  {
+    id: '3dfindit',
+    name: '3Dfindit',
+    slug: '3dfindit',
+    category: 'Model Libraries',
+    description: 'Search manufacturer catalogs for CAD models of bearings, fasteners and other components. Free downloads require registration.',
+    shortDescription: 'Find manufacturer CAD models for mechanical parts',
+    icon: '/icons/3dfindit.ico',
+    screenshot: '/screenshots/3dfindit.png',
+    website: 'https://www.3dfindit.com/en/',
+    price: 'Free',
+    platforms: ['Web'],
+    tags: ['CAD', 'Models', 'Engineering', 'Mechanical', 'Library']
   },
   {
     id: 'myminifactory',
