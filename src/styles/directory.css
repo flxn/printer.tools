@@ -35,7 +35,7 @@
   & header { background: white; border-bottom: 1px solid var(--hairline); }
   & .mast, & .toolbar { display: flex; align-items: center; }
   & .mast { gap: 26px; min-height: 76px; }
-  & .mast > a:first-child { flex-shrink: 0; filter: contrast(2.2); }
+  & .mast > a:first-child { flex-shrink: 0; }
   & .search-field {
     display: flex;
     align-items: center;

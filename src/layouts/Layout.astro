@@ -82,13 +82,13 @@ const imageUrl = new URL(image, siteUrl).toString();
 					{ rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
 					{ rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
 					{ rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
+					{ rel: "icon", type: "image/svg+xml", sizes: "any", href: "/icon.svg" },
 					{ rel: "manifest", href: "/manifest.json" },
 				],
 			}}
 		/>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/png" href="/favicon-32x32.png" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		
 		<!-- Structured Data -->
@@ -137,7 +137,7 @@ const imageUrl = new URL(image, siteUrl).toString();
 			<div class="container mx-auto px-6 py-4">
 				<div class="flex items-center justify-between">
 					<a href="/" class="flex items-center space-x-3 group">
-						<img src="/logo-full.png" alt="Printer.tools" class="h-8 w-auto group-hover:opacity-80 transition-opacity" />
+						<img src="/logo-full.svg" alt="Printer.tools" width="166" height="21" class="w-[140px] md:w-[166px] group-hover:opacity-80 transition-opacity" />
 					</a>
 					<nav class="hidden md:flex items-center space-x-8">
 						<a href="/" class="text-gray-700 hover:text-gray-900 transition-colors font-medium">Home</a>

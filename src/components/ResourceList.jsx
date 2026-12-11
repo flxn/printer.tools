@@ -227,7 +227,7 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
     <div className="directory">
       <header>
         <div className="directory-width mast">
-          <a href="/"><img src="/logo-full.png" alt="Printer.tools" width="166" height="28" /></a>
+          <a href="/"><img src="/logo-full.svg" alt="Printer.tools" width="166" height="21" /></a>
           <label className="search-field">
             <Search />
             <input ref={search} type="search" aria-label="Search tools" placeholder={goal ? `Search these ${resources.length} tools` : `Search ${resources.length} tools and guides`}
