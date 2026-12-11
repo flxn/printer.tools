@@ -253,21 +253,6 @@ export const resources = [
     tags: ['Generator', 'Ceramics', 'Vase Mode', 'Parametric', 'STL', '3MF', 'CNC Kitchen']
   },
   {
-    id: 'prusa-pa-tuner',
-    name: 'Prusa PA Tuner',
-    slug: 'prusa-pa-tuner',
-    category: 'Tools',
-    description: 'Experimental pressure advance calibration for Prusa printers with a nozzle load cell. Compare sensor readings without printing a test pattern.',
-    shortDescription: 'Tune pressure advance on Prusa printers',
-    directoryGroup: 'Utilities',
-    icon: '/icons/prusa-pa-tuner.svg',
-    screenshot: '/screenshots/prusa-pa-tuner.webp',
-    website: 'https://github.com/CNCKitchen/PrusaPATuner',
-    price: 'Free',
-    platforms: ['Windows', 'macOS', 'Linux'],
-    tags: ['Calibration', 'Prusa', 'Pressure Advance', 'FDM', 'Open Source', 'CNC Kitchen']
-  },
-  {
     id: 'bento3d',
     name: 'Bento3D',
     slug: 'bento3d',
