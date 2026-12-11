@@ -1,9 +1,10 @@
 ---
+import { toolPath } from '@/utils/seo';
 const { resource, compact = false } = Astro.props;
 ---
 
 <article class={`group relative bg-white rounded-xl border ${resource.madeByMe ? 'border-orange-200' : 'border-gray-200'} p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg`}>
-  <a href={`/tools/${resource.slug}`} class="block">
+  <a href={toolPath(resource.slug)} class="block">
     <div class="flex items-start gap-3">
       <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gray-100">
         {resource.icon ? (

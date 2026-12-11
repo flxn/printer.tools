@@ -1,3 +1,4 @@
+import { toolPath } from '@/utils/seo';
 const siteUrl = 'https://printer.tools';
 
 export function absoluteUrl(path: string) {
@@ -28,7 +29,7 @@ export function itemListSchema(name: string, description: string, url: string, r
     itemListElement: resources.map((resource, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: absoluteUrl(`/tools/${resource.slug}`),
+      url: absoluteUrl(toolPath(resource.slug)),
       name: resource.name
     }))
   };
@@ -42,7 +43,7 @@ export function resourceSchema(resource: any) {
     '@type': isWebOnly ? 'WebApplication' : 'SoftwareApplication',
     name: resource.name,
     description: resource.description,
-    url: absoluteUrl(`/tools/${resource.slug}`),
+    url: absoluteUrl(toolPath(resource.slug)),
     image: resource.screenshot ? absoluteUrl(resource.screenshot) : undefined,
     applicationCategory: resource.category,
     operatingSystem: (resource.platforms || []).join(', '),

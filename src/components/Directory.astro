@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResourceList from './ResourceList.jsx';
+import SeoJsonLd from './SeoJsonLd.astro';
+import { resources } from '../data/resources.js';
+import { itemListSchema } from '../utils/structured-data';
+import { goals, goalPath } from '../data/goals.js';
+
+interface Props {
+  goal?: (typeof goals)[number];
+}
+const { goal } = Astro.props;
+const title = goal ? goal.title : 'Printer.tools - 3D Printing Tools & Resources';
+const description = goal
+  ? Object.values(goal.tools).slice(0, 2).join(' ')
+  : 'Find 3D printing tools, STL generators, slicers, CAD software, model libraries and guides. Compare prices and platforms and save your favorite tools.';
+
+// Keep the original categories and their public URLs independent of the directory layout.
+const groups: Record<string, string> = {
+  'Tools': 'Generators', 'CAD Software': 'CAD & modeling', 'Online Guides': 'Guides',
+  'Model Libraries': 'Model libraries', 'AI Tools': 'AI tools'
+};
+const featured = [
+  'qrcode2stl', 'coaster2stl', 'bento3d', 'stlgears', 'gridfinity-generator', 'tooltrace',
+  'businesscard2stl', 'map2model', 'orcaslicer', 'prusa-slicer', 'cura', 'bambu-studio',
+  'freecad', 'tinkercad', 'openscad', 'fusion-360', 'filamentcolors', 'layer-lookup',
+  'bumpmesh', 'formware-online-stl-repair', 'printables', 'makerworld', 'thingiverse', '3dfindit',
+  'teaching-tech-calibration', 'adam'
+];
+const priority = new Map(featured.map((slug, index) => [slug, index]));
+const directory = resources.map(resource => ({
+  ...resource,
+  group: resource.directoryGroup ?? groups[resource.category] ?? resource.category,
+})).sort((a, b) => (priority.get(a.slug) ?? featured.length) - (priority.get(b.slug) ?? featured.length));
+
+const bySlug = new Map(directory.map(tool => [tool.slug, tool]));
+const results = goal ? Object.entries(goal.tools).map(([slug, shortDescription]) => {
+  const tool = bySlug.get(slug);
+  if (!tool) throw new Error(`Unknown tool "${slug}" in goal "${goal.slug}"`);
+  return { ...tool, shortDescription };
+}) : directory;
+const categories = [...new Set(directory.map(tool => tool.group))];
+const choices = goals.map(({ slug, title, color }) => ({ slug, title, color, href: goalPath(slug) }));
+---
+
+<Layout directory {title} {description}>
+  <SeoJsonLd data={itemListSchema(title, description, goal ? goalPath(goal.slug) : '/', results)} />
+  <h1 class="sr-only">{goal ? goal.title : '3D printing tools and resources'}</h1>
+  <ResourceList resources={results} groups={categories} goals={choices} activeGoal={goal?.slug} client:load />
+</Layout>

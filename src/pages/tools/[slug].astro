@@ -1,4 +1,5 @@
 ---
+import { toolPath } from '@/utils/seo';
 import Layout from '../../layouts/Layout.astro';
 import FavoriteButton from '../../components/FavoriteButton.jsx';
 import LikeButton from '../../components/LikeButton.jsx';
@@ -39,7 +40,7 @@ const resourceFaqs = [
 let content = null;
 try {
   const markdownFiles = Object.values(import.meta.glob('../../content/**/*.md', { eager: true }));
-  content = markdownFiles.find(md => md.file.includes(resource.slug));
+  content = markdownFiles.find(md => md.file.endsWith(`/${resource.slug}.md`));
 } catch (error) {
   console.log(`No markdown content found for ${resource.slug}`);
 }
@@ -67,7 +68,7 @@ const seoProps = {
   <SeoJsonLd data={breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: resource.category, url: categoryUrl },
-    { name: resource.name, url: `/tools/${resource.slug}` }
+    { name: resource.name, url: toolPath(resource.slug) }
   ])} />
   <SeoJsonLd data={resourceSchema(resource)} />
   <SeoJsonLd data={faqSchema(resourceFaqs)} />
@@ -187,7 +188,7 @@ const seoProps = {
     {/* Detailed Content */}
     {content && (
       <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
-        <div class="prose prose-sm max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-a:text-blue-600 prose-strong:text-gray-900 prose-code:bg-gray-100 prose-code:text-xs prose-code:px-1 prose-code:py-0.5 prose-code:rounded">
+        <div data-tool-content class="prose prose-sm max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-a:text-blue-600 prose-strong:text-gray-900 prose-code:bg-gray-100 prose-code:text-xs prose-code:px-1 prose-code:py-0.5 prose-code:rounded">
           <content.Content />
         </div>
       </div>

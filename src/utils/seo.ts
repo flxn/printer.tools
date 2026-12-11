@@ -1,5 +1,9 @@
 // SEO utility functions for Printer.tools
 
+export function toolPath(slug: string) {
+  return `/tools/${slug}/`;
+}
+
 export interface SEOData {
   title: string;
   description: string;

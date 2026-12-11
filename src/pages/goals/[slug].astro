@@ -1,0 +1,14 @@
+---
+import Directory from '../../components/Directory.astro';
+import { goals } from '../../data/goals.js';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return goals.map(goal => ({ params: { slug: goal.slug }, props: { goal } }));
+}
+
+const { goal } = Astro.props;
+---
+
+<Directory {goal} />

@@ -10,6 +10,7 @@ export interface Props {
 	noindex?: boolean;
 	canonical?: string;
 	keywords?: string[];
+	directory?: boolean;
 }
 
 const { 
@@ -17,6 +18,7 @@ const {
 	description = "Your one-stop resource for 3D printing software tools, guides, and optimization resources",
 	image = "/img/social-preview.png",
 	article = false,
+	directory = false,
 	noindex = false,
 	canonical,
 	keywords = ["3D printing", "3D printer tools", "slicing software", "3D printing guides", "FDM printing", "3D printing resources"]
@@ -131,7 +133,7 @@ const imageUrl = new URL(image, siteUrl).toString();
 		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1287245576045785" crossorigin="anonymous"></script>
 	</head>
 	<body class="min-h-screen flex flex-col bg-white body-bg">
-		<header class="bg-white border-b border-gray-200 shadow-sm">
+		{!directory && <header class="bg-white border-b border-gray-200 shadow-sm">
 			<div class="container mx-auto px-6 py-4">
 				<div class="flex items-center justify-between">
 					<a href="/" class="flex items-center space-x-3 group">
@@ -144,13 +146,13 @@ const imageUrl = new URL(image, siteUrl).toString();
 					</nav>
 				</div>
 			</div>
-		</header>
-		<main class="flex-grow py-8">
-			<div class="container mx-auto px-6">
+		</header>}
+		<main class:list={['flex-grow', !directory && 'py-8']}>
+			<div class:list={[!directory && 'container mx-auto px-6']}>
 				<slot />
 			</div>
 		</main>
-		<footer class="bg-gray-50 border-t border-gray-200 py-8 mt-12">
+		<footer class:list={["bg-gray-50 border-t border-gray-200 py-8", !directory && "mt-12"]}>
 			<div class="container mx-auto px-6 text-center">
 				<!-- Self-promo banner -->
 				<aside aria-label="Advertisement: Hire a freelance full‑stack TypeScript developer" class="mb-6">
@@ -179,7 +181,12 @@ const imageUrl = new URL(image, siteUrl).toString();
 				</aside>
 
 				<p class="text-gray-600 text-sm">&copy; 2025 Printer.tools - Curated 3D printing resources</p>
-				<p class="text-gray-500 text-xs mt-2">
+				<p class="text-gray-500 text-xs mt-2 flex gap-4 justify-center flex-wrap">
+					{directory && <>
+						<a href="/categories">Categories</a>
+						<a href="/about">About</a>
+						<a href="/compare/cura-vs-prusaslicer-vs-orcaslicer">Compare slicers</a>
+					</>}
 					<a href="/privacy" class="text-gray-600 hover:text-gray-900 transition-colors">Privacy Policy</a>
 				</p>
 				<p class="text-gray-500 text-xs mt-1">
