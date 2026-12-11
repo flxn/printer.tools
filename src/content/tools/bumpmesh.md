@@ -1,10 +1,10 @@
 ## BumpMesh
 
-**BumpMesh** by CNC Kitchen is a free browser-based tool for adding real displacement textures to 3D models. It accepts STL, OBJ, and 3MF files and processes them locally in the browser, so model data is not uploaded to a server.
+**BumpMesh** by CNC Kitchen adds physical texture to the surface of a 3D model. It opens STL, OBJ, 3MF and STEP files locally in your browser.
 
 After loading a model, users can choose or upload a displacement map, select a projection mode, and adjust texture height, scale, offset, rotation, smoothing, and masking. A live 3D preview helps tune the result before export.
 
-Useful capabilities include:
+Combine up to four texture layers on one part, or use Stamp mode to apply a single logo. Section view lets you reach the inside of a hollow model.
 
 - **Multiple projection modes**: Triplanar, cubic, cylindrical, spherical, and planar mapping
 - **Selective texturing**: Exclude top or bottom faces and mask specific surface regions
