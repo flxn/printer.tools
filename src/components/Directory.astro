@@ -47,6 +47,7 @@ const choices = goals.map(({ slug, title, color }) => ({ slug, title, color, hre
 ---
 
 <Layout directory {title} {description}>
+  {goals.length >= 4 && <link slot="head" rel="preload" as="image" href={`/goals/art/${goals[0].slug}.svg`} fetchpriority="high" />}
   <SeoJsonLd data={itemListSchema(title, description, goal ? goalPath(goal.slug) : '/', results)} />
   <h1 class="sr-only">{goal ? goal.title : '3D printing tools and resources'}</h1>
   <ResourceList resources={results} groups={categories} goals={choices} activeGoal={goal?.slug} client:load />

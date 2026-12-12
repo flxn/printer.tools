@@ -37,7 +37,15 @@ test('maker goals cover every tool and link to their own curated, indexable resu
     const url = `https://printer.tools${path}`;
     const image = `/goals/${goal.slug}.webp`;
     assert.ok(home.includes(`href="${path}"`), path);
-    assert.ok(home.includes(`src="${image}"`), image);
+    const index = goals.indexOf(goal);
+    const start = index - index % 4;
+    if (start + 4 <= goals.length) {
+      const sheet = `goals/art/${goals[start].slug}.svg`;
+      assert.ok(home.includes(`src="/${sheet}"`), sheet);
+      assert.equal(read(sheet).match(/<image href="data:image\/webp;base64,/g)?.length, 4, sheet);
+    } else {
+      assert.ok(home.includes(`src="${image}"`), image);
+    }
     assert.equal(readFileSync(new URL(`../dist/client${image}`, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
     assert.ok(page.includes(`<link rel="canonical" href="${url}"`), url);
     assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
