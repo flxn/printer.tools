@@ -19,8 +19,8 @@ async function loadLikes() {
 export async function GET({ url }) {
   try {
     const likes = await loadLikes();
-    const searchParams = new URL(url).searchParams;
-    const limit = parseInt(searchParams.get('limit') || '10');
+    const requested = url.searchParams.get('limit');
+    const limit = requested === 'all' ? undefined : parseInt(requested || '10');
     
     // Convert to array and sort by count
     const sortedLikes = Object.entries(likes)

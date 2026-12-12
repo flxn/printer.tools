@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { formatCount } from '../utils/likeCounts';
 
-const LikeButton = ({ resourceId, resourceName }) => {
+const LikeButton = ({ resourceId, resourceName, onCountChange }) => {
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -119,11 +120,12 @@ const LikeButton = ({ resourceId, resourceName }) => {
 
   const toggleLike = async () => {
     const newLikedState = !isLiked;
-    const newCount = newLikedState ? likeCount + 1 : Math.max(0, likeCount - 1);
+    let newCount = newLikedState ? likeCount + 1 : Math.max(0, likeCount - 1);
 
     // Optimistic update
     setIsLiked(newLikedState);
     setLikeCount(newCount);
+    onCountChange?.(resourceId, newCount);
 
     // Fire heart confetti on like (not on unlike)
     if (newLikedState) {
@@ -147,7 +149,9 @@ const LikeButton = ({ resourceId, resourceName }) => {
 
       if (response.ok) {
         const data = await response.json();
-        setLikeCount(data.count);
+        newCount = data.count;
+        setLikeCount(newCount);
+        onCountChange?.(resourceId, newCount);
         setNotification(newLikedState ? 'Thanks for liking!' : 'Like removed');
       } else {
         throw new Error('API request failed');
@@ -276,16 +280,6 @@ const LikeButton = ({ resourceId, resourceName }) => {
     };
 
     rafId = requestAnimationFrame(tick);
-  };
-
-  const formatCount = (count) => {
-    if (count >= 1000000) {
-      return (count / 1000000).toFixed(1) + 'M';
-    }
-    if (count >= 1000) {
-      return (count / 1000).toFixed(1) + 'K';
-    }
-    return count.toString();
   };
 
   return (

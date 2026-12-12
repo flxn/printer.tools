@@ -1,4 +1,5 @@
 ---
+import LikeCount from './LikeCount.jsx';
 import { thumbnail } from '@/utils/thumbnail';
 import { toolPath } from '@/utils/seo';
 const { resource, compact = false, heading: Heading = 'h2' } = Astro.props;
@@ -35,5 +36,22 @@ const { resource, compact = false, heading: Heading = 'h2' } = Astro.props;
     {resource.platforms?.slice(0, 2).map((platform) => (
       <span class="rounded-full bg-muted px-2.5 py-1 text-[11px] text-subtle">{platform}</span>
     ))}
+    <LikeCount resourceSlug={resource.slug} />
   </div>
 </article>
+
+<script>
+  import { formatCount, likeLabel, loadLikeCounts } from '../utils/likeCounts';
+
+  // Astro bundles this once for all static cards, without hydrating each one.
+  loadLikeCounts().then(counts => {
+    for (const badge of document.querySelectorAll<HTMLElement>('[data-like-count]')) {
+      const count = counts[badge.dataset.likeCount!];
+      if (!(count > 0)) continue;
+      badge.querySelector('span')!.textContent = formatCount(count);
+      badge.title = likeLabel(count);
+      badge.setAttribute('aria-label', badge.title);
+      badge.hidden = false;
+    }
+  });
+</script>

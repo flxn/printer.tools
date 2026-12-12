@@ -3,7 +3,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import LikeButton from './LikeButton';
 
-export default function ToolPreview({ tool, onClose, children }) {
+export default function ToolPreview({ tool, onClose, onLikeCount, children }) {
   const dialog = useRef(null);
   const article = useRef(null);
   const [failed, setFailed] = useState(false);
@@ -62,7 +62,7 @@ export default function ToolPreview({ tool, onClose, children }) {
             <a className="suggest" href={tool.website} target="_blank" rel="noopener noreferrer">
               Visit website <ArrowUpRight />
             </a>
-            <LikeButton resourceId={tool.slug} resourceName={tool.name} />
+            <LikeButton resourceId={tool.slug} resourceName={tool.name} onCountChange={onLikeCount} />
             <a href={url}>Full page <ArrowUpRight /></a>
           </div>
           <p>{tool.description}</p>

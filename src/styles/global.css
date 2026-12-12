@@ -262,3 +262,19 @@ html {
     background-color: white !important;
   }
 }
+
+.like-count:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--subtle);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  & svg { width: 13px; height: 13px; color: #dc4263; }
+}
+
+.dark .like-count svg { color: #ff829b; }

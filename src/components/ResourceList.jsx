@@ -1,6 +1,8 @@
 import { toolPath } from '@/utils/seo';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpDown, ArrowUpRight, ChevronDown, LayoutGrid, List, Plus, Search, Star } from 'lucide-react';
+import LikeCount from './LikeCount';
+import { loadLikeCounts } from '../utils/likeCounts';
 import GoalBrowser from './GoalBrowser';
 import ToolPreview from './ToolPreview';
 import ThemeSwitch from './ThemeSwitch';
@@ -44,7 +46,7 @@ function ToolActions({ tool, saved, toggle, preview = false }) {
   );
 }
 
-function CardGroup({ title, tools, limited, actions, onPreview }) {
+function CardGroup({ title, tools, limited, actions, onPreview, likes }) {
   const count = limited ? (title === 'Generators' ? 8 : 4) : tools.length;
   const grid = items => (
     <div className="tool-grid">
@@ -53,8 +55,9 @@ function CardGroup({ title, tools, limited, actions, onPreview }) {
           <ToolLink tool={tool} onPreview={onPreview} />
           <p>{tool.shortDescription}</p>
           <div className="facts">
-            <span className={tool.price === 'Free' ? 'free' : ''}>{tool.price}</span>
-            {' · '}{tool.platforms.join(', ')}
+            <span><span className={tool.price === 'Free' ? 'free' : ''}>{tool.price}</span>
+              {' · '}{tool.platforms.join(', ')}</span>
+            {likes[tool.slug] > 0 && <LikeCount count={likes[tool.slug]} />}
           </div>
           {actions(tool)}
         </article>
@@ -123,10 +126,20 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
   const [filters, setFilters] = useState(emptyFilters);
   const [table, setTable] = useState(false);
   const [favorites, setFavorites] = useState([]);
+  const [likes, setLikes] = useState({});
   const [preview, setPreview] = useState(null);
   const search = useRef(null);
   const goal = goals.find(item => item.slug === activeGoal);
   const platforms = [...new Set(resources.flatMap(tool => tool.platforms))];
+
+  useEffect(() => {
+    // A preview can change a count before the initial request finishes.
+    loadLikeCounts().then(counts => setLikes(current => ({ ...counts, ...current })));
+  }, []);
+
+  function updateLikes(slug, count) {
+    setLikes(current => ({ ...current, [slug]: count }));
+  }
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -292,14 +305,14 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
               <ToolTable tools={visible} actions={actions} onPreview={onPreview} />
             </>
           ) : goal ? (
-            <CardGroup title={goal.title} tools={visible} actions={actions} onPreview={onPreview} />
+            <CardGroup likes={likes} title={goal.title} tools={visible} actions={actions} onPreview={onPreview} />
           ) : groups.map(group => {
             const tools = visible.filter(tool => tool.group === group);
-            return tools.length > 0 && <CardGroup key={group} title={group} tools={tools} limited={!filtered}
+            return tools.length > 0 && <CardGroup key={group} likes={likes} title={group} tools={tools} limited={!filtered}
               actions={actions} onPreview={onPreview} />;
           })}
       </div>
-      {preview && <ToolPreview key={preview.slug} tool={preview} onClose={() => history.back()}>{actions(preview, true)}</ToolPreview>}
+      {preview && <ToolPreview key={preview.slug} tool={preview} onLikeCount={updateLikes} onClose={() => history.back()}>{actions(preview, true)}</ToolPreview>}
     </div>
   );
 }

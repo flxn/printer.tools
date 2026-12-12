@@ -126,7 +126,7 @@
   & .tool-name img, & .preview-heading img { flex-shrink: 0; object-fit: contain; border-radius: 5px; }
   & .tool-name::after { content: ''; position: absolute; inset: 0; }
   & .tool-grid p { color: var(--body-ink); margin: 10px 0; font-size: 13.5px; }
-  & .facts { margin-top: auto; font-size: 12px; padding: 4px 18px 2px 0; color: var(--secondary-text); }
+  & .facts { display: flex; align-items: center; gap: 8px; margin-top: auto; font-size: 12px; padding: 4px 32px 2px 0; color: var(--secondary-text); }
   & .free { color: var(--success); font-weight: 550; }
   & .save, & .visit, & .preview-heading button {
     position: relative;
