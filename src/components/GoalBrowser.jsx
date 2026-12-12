@@ -1,3 +1,4 @@
+import { thumbnail } from '@/utils/thumbnail';
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import '../styles/goals.css';
@@ -48,14 +49,19 @@ export default function GoalBrowser({ goals, activeGoal, table }) {
         </>}
       </div>
       <div ref={strip} className={expanded ? 'goal-options expanded' : 'goal-options'} id="goal-options">
-        {goals.map(({ slug, href, title, color }) => (
-          <a key={slug} href={href + (table ? '?view=table' : '')} className="goal-tile"
-            style={{ '--goal-color': color }} aria-current={slug === activeGoal ? 'page' : undefined}>
-            <img src={`/goals/${slug}.webp`} loading="lazy" decoding="async" alt="" />
-            <span>{title}</span>
-            {slug === activeGoal && <Check aria-hidden="true" />}
-          </a>
-        ))}
+        {goals.map(({ slug, href, title, color }, index) => {
+          const image = `/goals/${slug}.webp`;
+          const small = thumbnail(image);
+          return (
+            <a key={slug} href={href + (table ? '?view=table' : '')} className="goal-tile"
+              style={{ '--goal-color': color }} aria-current={slug === activeGoal ? 'page' : undefined}>
+              <img src={image} srcSet={`${small} 1x, ${small} 2x, ${image} 3x`}
+                loading={index < 4 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} alt="" />
+              <span>{title}</span>
+              {slug === activeGoal && <Check aria-hidden="true" />}
+            </a>
+          );
+        })}
       </div>
     </section>
   );

@@ -52,7 +52,7 @@ export const resources = [
     category: 'Slicers',
     description: 'Advanced slicer for power users with cutting-edge features and rapid development cycle.',
     shortDescription: 'Slice parts and calibrate flow',
-    icon: '/icons/OrcaSlicer.ico',
+    icon: '/icons/orcaslicer.png',
     screenshot: '/screenshots/orca.png.avif',
     website: 'https://github.com/SoftFever/OrcaSlicer',
     price: 'Free',

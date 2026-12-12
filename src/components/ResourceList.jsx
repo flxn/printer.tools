@@ -202,15 +202,31 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
 
   const actions = (tool, inPreview = false) => <ToolActions preview={inPreview} tool={tool} saved={favorites.includes(tool.id)} toggle={toggle} />;
   const { q, category, platform, price, saved } = filters;
-  const words = q.toLowerCase().trim().split(/\s+/);
-  const visible = resources.filter(tool => {
-    if (category && category !== tool.group && category !== tool.category) return false;
-    if (saved && !favorites.includes(tool.id)) return false;
-    if (platform && !tool.platforms.includes(platform)) return false;
-    if (price && priceType(tool.price) !== price) return false;
-    const text = [tool.name, tool.group, tool.category, tool.description, tool.shortDescription, ...tool.tags].join(' ').toLowerCase();
-    return words.every(word => text.includes(word));
-  });
+  function matchingTools(query) {
+    const words = query.toLowerCase().trim().split(/\s+/);
+    return resources.filter(tool => {
+      if (category && category !== tool.group && category !== tool.category) return false;
+      if (saved && !favorites.includes(tool.id)) return false;
+      if (platform && !tool.platforms.includes(platform)) return false;
+      if (price && priceType(tool.price) !== price) return false;
+      const text = [tool.name, tool.group, tool.category, tool.description, tool.shortDescription, ...tool.tags].join(' ').toLowerCase();
+      return words.every(word => text.includes(word));
+    });
+  }
+  const visible = matchingTools(q);
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const query = search.current.value;
+    update({ q: query });
+    if (event.nativeEvent.agentInvoked) {
+      const results = matchingTools(query).map(({ name, slug, shortDescription, price, platforms }) => ({
+        name, shortDescription, price, platforms, url: new URL(toolPath(slug), location.origin).href,
+      }));
+      event.nativeEvent.respondWith(Promise.resolve(results));
+    }
+  }
+
   const filtered = Object.values(filters).some(Boolean);
   const categories = category && !groups.includes(category) ? [...groups, category] : groups;
   const select = (key, label, options) => (
@@ -229,12 +245,15 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
       <header>
         <div className="directory-width mast">
           <a href="/"><img src="/logo-full.svg" alt="Printer.tools" width="166" height="21" /></a>
-          <label className="search-field">
+          <form className="search-field" role="search" onSubmit={submitSearch}
+            toolname="search_printing_tools" toolautosubmit=""
+            tooldescription="Search 3D printing tools and guides within the current goal and filters. Returns matching names, descriptions, prices, platforms and detail URLs.">
             <Search />
-            <input ref={search} type="search" aria-label="Search tools" placeholder={goal ? `Search these ${resources.length} tools` : `Search ${resources.length} tools and guides`}
+            <input ref={search} type="search" name="q" toolparamdescription="Tool name or keywords, for example Gridfinity or STL repair"
+              aria-label="Search tools" placeholder={goal ? `Search these ${resources.length} tools` : `Search ${resources.length} tools and guides`}
               value={q} onChange={event => update({ q: event.target.value })} />
             <kbd>/</kbd>
-          </label>
+          </form>
           <button className="saved" aria-pressed={!!saved} onClick={() => browse({ saved: saved ? '' : '1' })}>
             <Star /> <span className="saved-label">Saved</span> <span className="saved-count">{favorites.length}</span>
           </button>

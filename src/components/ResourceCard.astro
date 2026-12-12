@@ -1,6 +1,7 @@
 ---
+import { thumbnail } from '@/utils/thumbnail';
 import { toolPath } from '@/utils/seo';
-const { resource, compact = false } = Astro.props;
+const { resource, compact = false, heading: Heading = 'h2' } = Astro.props;
 ---
 
 <article class={`group relative bg-card rounded-xl border ${resource.madeByMe ? 'border-orange-200 dark:border-orange-800' : 'border-border'} p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg`}>
@@ -8,14 +9,14 @@ const { resource, compact = false } = Astro.props;
     <div class="flex items-start gap-3">
       <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-muted">
         {resource.icon ? (
-          <img src={resource.icon} alt="" class="h-8 w-8 object-contain" loading="lazy" />
+          <img src={thumbnail(resource.icon)} alt="" width="32" height="32" class="h-8 w-8 object-contain" loading="lazy" />
         ) : (
           <span class="text-sm font-semibold text-copy">{resource.name.charAt(0)}</span>
         )}
       </div>
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2">
-          <h3 class="text-sm font-semibold text-foreground group-hover:text-link">{resource.name}</h3>
+          <Heading class="text-sm font-semibold text-foreground group-hover:text-link">{resource.name}</Heading>
           {resource.madeByMe && <span class="rounded-full bg-orange-100 dark:bg-orange-900 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-orange-700 dark:text-orange-300">Built here</span>}
         </div>
         <p class={`${compact ? 'line-clamp-2' : 'line-clamp-3'} mt-1 text-xs leading-relaxed text-subtle`}>

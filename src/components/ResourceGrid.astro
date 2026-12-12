@@ -1,12 +1,12 @@
 ---
 import ResourceCard from './ResourceCard.astro';
 
-const { resources = [], emptyMessage = 'No resources found.' } = Astro.props;
+const { resources = [], heading = 'h2', emptyMessage = 'No resources found.' } = Astro.props;
 ---
 
 {resources.length > 0 ? (
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-    {resources.map((resource) => <ResourceCard resource={resource} />)}
+    {resources.map((resource) => <ResourceCard {heading} resource={resource} />)}
   </div>
 ) : (
   <div class="rounded-xl border border-border bg-card p-8 text-center text-subtle">

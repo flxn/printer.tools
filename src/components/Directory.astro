@@ -1,4 +1,5 @@
 ---
+import { thumbnail } from '@/utils/thumbnail';
 import Layout from '../layouts/Layout.astro';
 import ResourceList from './ResourceList.jsx';
 import SeoJsonLd from './SeoJsonLd.astro';
@@ -30,6 +31,8 @@ const featured = [
 const priority = new Map(featured.map((slug, index) => [slug, index]));
 const directory = resources.map(resource => ({
   ...resource,
+  icon: thumbnail(resource.icon),
+  screenshot: resource.screenshot && thumbnail(resource.screenshot),
   group: resource.directoryGroup ?? groups[resource.category] ?? resource.category,
 })).sort((a, b) => (priority.get(a.slug) ?? featured.length) - (priority.get(b.slug) ?? featured.length));
 

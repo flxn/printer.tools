@@ -62,7 +62,11 @@ Store matching images in:
 - `public/icons/`
 - `public/screenshots/`
 
-Then run `yarn build` to check the site and generated pages.
+The build generates WebP thumbnails for PNG, JPEG and WebP assets. Use distinct filenames within each folder, including when two originals have different extensions.
+
+## Agent discovery
+
+The build generates `/llms.txt` and `/catalog.json` from the directory. The manifest at `/.well-known/ard.json` points agents to the catalog. Browsers with WebMCP expose `search_printing_tools` on the homepage and goal pages. Its `q` parameter searches within the current filters.
 
 ## Add or update a goal
 

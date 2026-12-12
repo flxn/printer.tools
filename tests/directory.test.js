@@ -52,3 +52,39 @@ test('maker goals cover every tool and link to their own curated, indexable resu
   }
   assert.deepEqual(covered, new Set(resources.map(tool => tool.slug)));
 });
+
+test('agent discovery and search expose the published directory', () => {
+  const home = read('index.html');
+  assert.match(home, /<link rel="ard" href="\/\.well-known\/ard\.json"/);
+  const { entries } = JSON.parse(read('.well-known/ard.json'));
+  const catalog = JSON.parse(read('catalog.json'));
+  const index = read('llms.txt');
+  assert.equal(entries[0].url, 'https://printer.tools/catalog.json');
+  assert.ok(index.includes(entries[0].url));
+  assert.deepEqual(catalog.tools.map(tool => tool.slug), resources.map(tool => tool.slug));
+  assert.deepEqual(catalog.goals.map(goal => goal.tools), goals.map(goal => goal.tools));
+  for (const { url } of [...catalog.tools, ...catalog.goals]) {
+    assert.ok(index.includes(`](${url})`), url);
+    assert.ok(read(new URL(url).pathname.slice(1) + 'index.html').includes(`rel="canonical" href="${url}"`), url);
+  }
+  for (const page of [home, ...goals.map(goal => read(`goals/${goal.slug}/index.html`))]) {
+    const form = page.match(/<form[^>]*role="search"[^>]*>/)?.[0] ?? '';
+    assert.match(form, /toolname="search_printing_tools"/);
+    assert.match(form, /tooldescription="[^"]+"/);
+    const input = page.match(/<input[^>]*type="search"[^>]*>/)?.[0] ?? '';
+    assert.match(input, /name="q"/);
+    assert.match(input, /toolparamdescription="[^"]+"/);
+  }
+});
+
+test('all directory images and article thumbnails resolve after the build', () => {
+  const sources = new Set();
+  for (const file of ['index.html', 'about/index.html', ...resources.map(tool => `tools/${tool.slug}/index.html`)]) {
+    const page = read(file);
+    for (const [, src] of page.matchAll(/<img\b[^>]*\bsrc="(\/[^"]+)"/g)) sources.add(src);
+  }
+  for (const { slug } of goals) sources.add(`/thumbs/goals/${slug}.webp`);
+  for (const src of sources) {
+    assert.ok(readFileSync(new URL(`../dist/client${src}`, import.meta.url)).length, src);
+  }
+});

@@ -109,7 +109,7 @@ html {
   --radius: 0.625rem;
   --copy: var(--color-gray-700);
   --subtle: var(--color-gray-600);
-  --faint: var(--color-gray-500);
+  --faint: #606b7c;
   --link: #125bd6;
   --soft: var(--color-gray-50);
   --switch-track: #eef2f8;
@@ -210,7 +210,7 @@ html {
 }
 
 /* Many third-party marks have transparent backgrounds and dark lettering. */
-.dark img[src^="/icons/"] {
+.dark img:is([src^="/icons/"], [src^="/thumbs/icons/"]) {
   background: #f4f7fb;
   border-radius: 6px;
   padding: 2px;
@@ -253,4 +253,12 @@ html {
 
 @media (max-width: 370px) {
   .theme-switch label { width: 29px; }
+}
+
+/* Keep the consent links legible against Google's translucent page overlay.
+   The choice dialog uses a white surface in both site themes. */
+@media (forced-colors: none) {
+  .fc-consent-root .fc-choice-dialog :is(.fc-faq-label, .fc-vendors-list-dialog, .fc-manage-options-third-button-label) {
+    background-color: white !important;
+  }
 }

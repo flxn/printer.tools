@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:printer.tools:catalog",
+      "displayName": "Printer.tools catalog",
+      "type": "application/json",
+      "url": "https://printer.tools/catalog.json",
+      "description": "Find 3D printing tools by project, platform and price. Each goal maps tool slugs to their uses for that project.",
+      "representativeQueries": [
+        "Which tools can I use to design Gridfinity bins?",
+        "What free slicers run on Linux?",
+        "How can I turn a photo into a 3D print?"
+      ]
+    }
+  ]
+}
