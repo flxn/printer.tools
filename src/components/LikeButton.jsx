@@ -298,8 +298,8 @@ const LikeButton = ({ resourceId, resourceName }) => {
         data-resource-id={resourceId}
         className={`px-4 py-2 rounded-md text-sm font-medium border flex items-center transition-all ${
           isLiked 
-            ? 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100' 
-            : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
+            ? 'bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900'
+            : 'bg-soft text-copy border-border hover:bg-muted'
         } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
         aria-label={isLiked ? "Unlike this tool" : "Like this tool"}
       >
@@ -322,7 +322,7 @@ const LikeButton = ({ resourceId, resourceName }) => {
         <span className="mr-1">
           {isLoading ? '...' : (isLiked ? 'Liked' : 'Like')}
         </span>
-        <span className="text-xs bg-gray-200 text-gray-600 px-2 py-1 rounded-full min-w-[2rem] text-center">
+        <span className="text-xs bg-border text-subtle px-2 py-1 rounded-full min-w-[2rem] text-center">
           {isLoading ? '...' : formatCount(likeCount)}
         </span>
       </button>

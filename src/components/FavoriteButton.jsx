@@ -190,8 +190,8 @@ const FavoriteButton = ({ resourceId }) => {
         onClick={toggleFavorite}
         className={`px-4 py-2 rounded-md text-sm font-medium border flex items-center ${
           isFavorite 
-            ? 'bg-yellow-50 text-yellow-700 border-yellow-200 hover:bg-yellow-100' 
-            : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
+            ? 'bg-yellow-50 dark:bg-yellow-950 text-yellow-700 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800 hover:bg-yellow-100 dark:hover:bg-yellow-900'
+            : 'bg-soft text-copy border-border hover:bg-muted'
         }`}
         aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
       >

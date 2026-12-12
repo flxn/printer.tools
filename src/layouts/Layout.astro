@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeSwitch from '../components/ThemeSwitch.jsx';
 import { SEO } from 'astro-seo';
 
 export interface Props {
@@ -69,7 +70,7 @@ const imageUrl = new URL(image, siteUrl).toString();
 					{ name: "keywords", content: keywords.join(", ") },
 					{ name: "author", content: "Felix Stein (flxn.de)" },
 					{ name: "robots", content: noindex ? "noindex,nofollow" : "index,follow" },
-					{ name: "theme-color", content: "#1f2937" },
+					{ name: "theme-color", content: "#ffffff" },
 					{ name: "msapplication-TileColor", content: "#1f2937" },
 					{ name: "apple-mobile-web-app-capable", content: "yes" },
 					{ name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
@@ -89,6 +90,51 @@ const imageUrl = new URL(image, siteUrl).toString();
 		/>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script is:inline>
+			// Apply the saved preference before the first paint, independent of React hydration.
+			(() => {
+				const key = 'printerToolsTheme';
+				const system = matchMedia('(prefers-color-scheme: dark)');
+				const themeColor = document.querySelector('meta[name="theme-color"]');
+				let preference = 'system';
+
+				function apply() {
+					const dark = preference === 'dark' || (preference === 'system' && system.matches);
+					document.documentElement.classList.toggle('dark', dark);
+					themeColor.content = dark ? '#151b24' : '#ffffff';
+					for (const input of document.querySelectorAll('.theme-switch input')) {
+						input.checked = input.value === preference;
+					}
+				}
+
+				function restore() {
+					try {
+						const saved = localStorage.getItem(key);
+						preference = saved === 'light' || saved === 'dark' ? saved : 'system';
+					} catch { /* Storage can be disabled. Keep the current preference. */ }
+					apply();
+				}
+
+				restore();
+				document.addEventListener('DOMContentLoaded', apply, { once: true });
+				document.addEventListener('change', event => {
+					if (!(event.target instanceof HTMLInputElement) || !event.target.matches('.theme-switch input')) return;
+					preference = event.target.value;
+					apply();
+					try {
+						if (preference === 'system') localStorage.removeItem(key);
+						else localStorage.setItem(key, preference);
+					} catch { /* The theme still works for this page. */ }
+				});
+				system.addEventListener('change', apply);
+				window.addEventListener('storage', event => {
+					if (event.key === key || event.key === null) restore();
+				});
+				window.addEventListener('pageshow', event => {
+					if (event.persisted) restore();
+				});
+			})();
+		</script>
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		
 		<!-- Structured Data -->
@@ -132,18 +178,19 @@ const imageUrl = new URL(image, siteUrl).toString();
 		<script defer src="https://track.printer.tools/script.js" data-website-id="258386d2-ef57-4a9a-99a4-4bcff82d508e"></script>
 		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1287245576045785" crossorigin="anonymous"></script>
 	</head>
-	<body class="min-h-screen flex flex-col bg-white body-bg">
-		{!directory && <header class="bg-white border-b border-gray-200 shadow-sm">
+	<body class="min-h-screen flex flex-col body-bg">
+		{!directory && <header class="bg-card border-b border-border shadow-sm">
 			<div class="container mx-auto px-6 py-4">
 				<div class="flex items-center justify-between">
 					<a href="/" class="flex items-center space-x-3 group">
 						<img src="/logo-full.svg" alt="Printer.tools" width="166" height="21" class="w-[140px] md:w-[166px] group-hover:opacity-80 transition-opacity" />
 					</a>
-					<nav class="hidden md:flex items-center space-x-8">
-						<a href="/" class="text-gray-700 hover:text-gray-900 transition-colors font-medium">Home</a>
-						<a href="/categories" class="text-gray-700 hover:text-gray-900 transition-colors font-medium">Categories</a>
-						<a href="/about" class="text-gray-700 hover:text-gray-900 transition-colors font-medium">About</a>
+					<nav class="ml-auto mr-8 hidden md:flex items-center space-x-8">
+						<a href="/" class="text-copy hover:text-foreground transition-colors font-medium">Home</a>
+						<a href="/categories" class="text-copy hover:text-foreground transition-colors font-medium">Categories</a>
+						<a href="/about" class="text-copy hover:text-foreground transition-colors font-medium">About</a>
 					</nav>
+					<ThemeSwitch />
 				</div>
 			</div>
 		</header>}
@@ -152,7 +199,7 @@ const imageUrl = new URL(image, siteUrl).toString();
 				<slot />
 			</div>
 		</main>
-		<footer class:list={["bg-gray-50 border-t border-gray-200 py-8", !directory && "mt-12"]}>
+		<footer class:list={["bg-soft border-t border-border py-8", !directory && "mt-12"]}>
 			<div class="container mx-auto px-6 text-center">
 				<!-- Self-promo banner -->
 				<aside aria-label="Advertisement: Hire a freelance full‑stack TypeScript developer" class="mb-6">
@@ -160,16 +207,16 @@ const imageUrl = new URL(image, siteUrl).toString();
 						href="https://flxn.de/?utm_source=printer.tools&utm_medium=footer_ad&utm_campaign=hire_me"
 						target="_blank"
 						rel="noopener noreferrer nofollow sponsored"
-						class="block text-left group overflow-hidden rounded-lg border border-indigo-200 bg-gradient-to-r from-indigo-50 to-indigo-100 hover:from-indigo-100 hover:to-white transition-shadow shadow-sm hover:shadow"
+						class="block text-left group overflow-hidden rounded-lg border border-indigo-200 dark:border-indigo-800 bg-gradient-to-r from-indigo-50 to-indigo-100 hover:from-indigo-100 hover:to-white dark:from-slate-800 dark:to-indigo-950 dark:hover:from-indigo-950 dark:hover:to-slate-800 transition-shadow shadow-sm hover:shadow"
 						title="Hire a freelance full‑stack TypeScript developer (TypeScript, Astro, Next.js, Node.js)"
 					>
 						<div class="px-4 py-4 md:px-6 md:py-5 flex items-center gap-4 md:gap-6">
 							<div class="flex-1 min-w-0">
-								<p class="text-[10px] md:text-xs uppercase tracking-wider text-indigo-700 font-semibold">Hi there 👋</p>
-								<h2 class="mt-0.5 text-sm md:text-base font-semibold text-gray-900">
+								<p class="text-[10px] md:text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-300 font-semibold">Hi there 👋</p>
+								<h2 class="mt-0.5 text-sm md:text-base font-semibold text-foreground">
 									🇪🇺 Are you a EU-based company looking for a freelance full‑stack TypeScript developer?
 								</h2>
-								<p class="mt-1 text-xs md:text-sm text-gray-700">
+								<p class="mt-1 text-xs md:text-sm text-copy">
 									I build modern, scalable web and cross-platform mobile apps with React (Native), Vue, Astro, Next.js, Node.js, NestJS you name it. Let’s ship something great together.
 								</p>
 							</div>
@@ -180,17 +227,17 @@ const imageUrl = new URL(image, siteUrl).toString();
 					</a>
 				</aside>
 
-				<p class="text-gray-600 text-sm">&copy; 2025 Printer.tools - Curated 3D printing resources</p>
-				<p class="text-gray-500 text-xs mt-2 flex gap-4 justify-center flex-wrap">
+				<p class="text-subtle text-sm">&copy; 2025 Printer.tools - Curated 3D printing resources</p>
+				<p class="text-faint text-xs mt-2 flex gap-4 justify-center flex-wrap">
 					{directory && <>
 						<a href="/categories">Categories</a>
 						<a href="/about">About</a>
 						<a href="/compare/cura-vs-prusaslicer-vs-orcaslicer">Compare slicers</a>
 					</>}
-					<a href="/privacy" class="text-gray-600 hover:text-gray-900 transition-colors">Privacy Policy</a>
+					<a href="/privacy" class="text-subtle hover:text-foreground transition-colors">Privacy Policy</a>
 				</p>
-				<p class="text-gray-500 text-xs mt-1">
-					Made with <span class="text-red-500">&hearts;</span> by <a href="https://flxn.de" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-gray-900 transition-colors">Felix Stein</a>
+				<p class="text-faint text-xs mt-1">
+					Made with <span class="text-red-500">&hearts;</span> by <a href="https://flxn.de" target="_blank" rel="noopener noreferrer" class="text-subtle hover:text-foreground transition-colors">Felix Stein</a>
 				</p>
 			</div>
 		</footer>

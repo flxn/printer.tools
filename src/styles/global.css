@@ -56,7 +56,7 @@ html {
 
 /* tiled image background */
 .body-bg {
-  background: url('/img/tiled-bg.png') center center repeat;
+  background: var(--background) url('/img/tiled-bg.png') center center repeat;
   background-size: 64px;
   background-attachment: fixed;
 }
@@ -67,6 +67,11 @@ html {
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
+  --color-copy: var(--copy);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-link: var(--link);
+  --color-soft: var(--soft);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -100,9 +105,18 @@ html {
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.625rem;
+  --copy: var(--color-gray-700);
+  --subtle: var(--color-gray-600);
+  --faint: var(--color-gray-500);
+  --link: #125bd6;
+  --soft: var(--color-gray-50);
+  --switch-track: #eef2f8;
+  --switch-active: white;
+  --switch-icon: #53647b;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: var(--color-gray-900);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -111,12 +125,12 @@ html {
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
+  --muted: var(--color-gray-100);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+  --border: var(--color-gray-200);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -135,9 +149,18 @@ html {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  color-scheme: dark;
+  --background: #10151d;
+  --foreground: #f0f4fc;
+  --card: #1a222e;
+  --copy: #d3ddeb;
+  --subtle: #bcc9db;
+  --faint: #a3b2ca;
+  --link: #87b6ff;
+  --soft: #151b24;
+  --switch-track: #0e141e;
+  --switch-active: #2a384c;
+  --switch-icon: #aabbcf;
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
@@ -145,12 +168,12 @@ html {
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
+  --muted: #253142;
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  --border: #303e51;
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
@@ -175,4 +198,59 @@ html {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.dark .body-bg {
+  background-image: radial-gradient(#263142 .82px, transparent .98px);
+  background-size: 18px 18px;
+}
+
+.dark img[src="/logo-full.svg"] {
+  filter: brightness(0) invert(96%);
+}
+
+/* Many third-party marks have transparent backgrounds and dark lettering. */
+.dark img[src^="/icons/"] {
+  background: #f4f7fb;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.theme-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--switch-track);
+  color: var(--switch-icon);
+
+  & label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 30px;
+    border-radius: 6px;
+  }
+  & input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  & label:hover { color: var(--link); }
+  & label:has(:checked) {
+    background: var(--switch-active);
+    color: var(--link);
+    box-shadow: 0 1px 4px #172f6026;
+  }
+  & label:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 1px; }
+  @media (forced-colors: active) {
+    & label:has(:checked) { color: Highlight; border: 1px solid Highlight; }
+  }
+}
+
+@media (max-width: 370px) {
+  .theme-switch label { width: 29px; }
 }

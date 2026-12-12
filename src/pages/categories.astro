@@ -16,7 +16,7 @@ const seoProps = {
     <div class="mb-4">
       <a 
         href="/" 
-        class="inline-flex items-center text-gray-500 hover:text-gray-900 text-sm transition-colors"
+        class="inline-flex items-center text-faint hover:text-foreground text-sm transition-colors"
       >
         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -27,10 +27,10 @@ const seoProps = {
 
     {/* Hero Section */}
     <div class="text-center mb-12">
-      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+      <h1 class="text-4xl md:text-5xl font-bold text-foreground mb-4">
         Browse by Category
       </h1>
-      <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+      <p class="text-lg text-subtle max-w-2xl mx-auto mb-8">
         Explore our curated collection of 3D printing resources organized by category.
       </p>
     </div>
@@ -52,7 +52,7 @@ const seoProps = {
         const gradientClass = categoryColors[category as keyof typeof categoryColors] || 'from-blue-500 to-purple-500';
         
         return (
-          <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:scale-105 hover:shadow-xl transition-all duration-200">
+          <div class="bg-card rounded-xl p-6 shadow-sm border border-border hover:scale-105 hover:shadow-xl transition-all duration-200">
             {/* Category Icon
             <div class={`inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br ${gradientClass} rounded-lg mb-4 shadow-sm`}>
               <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,8 +61,8 @@ const seoProps = {
             </div>
              */}
             {/* Category Info */}
-            <h2 class="text-xl font-semibold text-gray-900 mb-2">{category}</h2>
-            <p class="text-gray-600 text-sm mb-4">
+            <h2 class="text-xl font-semibold text-foreground mb-2">{category}</h2>
+            <p class="text-subtle text-sm mb-4">
               {categoryResources.length} tool{categoryResources.length !== 1 ? 's' : ''} available
             </p>
             
@@ -71,9 +71,9 @@ const seoProps = {
               {categoryResources.slice(0, 3).map((resource) => (
                 <a 
                   href={toolPath(resource.slug)}
-                  class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group"
+                  class="flex items-center gap-3 p-3 bg-soft rounded-lg hover:bg-muted transition-colors group"
                 >
-                  <div class="w-10 h-10 bg-white border border-gray-200 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div class="w-10 h-10 bg-card border border-border rounded-lg flex items-center justify-center flex-shrink-0">
                     {resource.icon ? (
                       <img src={resource.icon} alt={resource.name} class="w-6 h-6 object-contain" />
                     ) : (
@@ -83,10 +83,10 @@ const seoProps = {
                     )}
                   </div>
                   <div class="flex-grow min-w-0">
-                    <h3 class="font-medium text-gray-900 truncate group-hover:text-blue-600 transition-colors text-sm">
+                    <h3 class="font-medium text-foreground truncate group-hover:text-link transition-colors text-sm">
                       {resource.name}
                     </h3>
-                    <p class="text-xs text-gray-500 truncate">{resource.shortDescription}</p>
+                    <p class="text-xs text-faint truncate">{resource.shortDescription}</p>
                   </div>
                 </a>
               ))}
@@ -95,7 +95,7 @@ const seoProps = {
                 <div class="text-right pt-2">
                   <a 
                     href={`/categories/${slugify(category)}`}
-                    class="text-sm text-blue-600 hover:text-blue-700 font-medium"
+                    class="text-sm text-link hover:underline font-medium"
                   >
                     View all {categoryResources.length} tools →
                   </a>

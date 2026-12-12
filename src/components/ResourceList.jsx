@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpDown, ArrowUpRight, ChevronDown, LayoutGrid, List, Plus, Search, Star } from 'lucide-react';
 import GoalBrowser from './GoalBrowser';
 import ToolPreview from './ToolPreview';
+import ThemeSwitch from './ThemeSwitch';
 import '../styles/directory.css';
 
 const favoritesKey = 'printerToolsFavorites';
@@ -142,7 +143,7 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
     const onHistory = () => setPreview(resources.find(tool => location.pathname === toolPath(tool.slug)));
     const onKey = event => {
       if (event.key === '/' && !event.metaKey && !event.ctrlKey && !document.querySelector('dialog[open]') &&
-        !event.target.matches('input, select, textarea, [contenteditable]')) {
+        !event.target.matches('input:not([type="radio"]), select, textarea, [contenteditable]')) {
         event.preventDefault();
         search.current?.focus();
       }
@@ -235,8 +236,9 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
             <kbd>/</kbd>
           </label>
           <button className="saved" aria-pressed={!!saved} onClick={() => browse({ saved: saved ? '' : '1' })}>
-            <Star /> Saved <span>{favorites.length}</span>
+            <Star /> <span className="saved-label">Saved</span> <span className="saved-count">{favorites.length}</span>
           </button>
+          <ThemeSwitch />
           <a className="suggest" href="mailto:printertools@flxn.de?subject=Suggest%20a%20tool"><Plus /> Suggest a tool</a>
         </div>
         <div className="directory-width toolbar">

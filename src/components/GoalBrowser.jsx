@@ -50,7 +50,7 @@ export default function GoalBrowser({ goals, activeGoal, table }) {
       <div ref={strip} className={expanded ? 'goal-options expanded' : 'goal-options'} id="goal-options">
         {goals.map(({ slug, href, title, color }) => (
           <a key={slug} href={href + (table ? '?view=table' : '')} className="goal-tile"
-            style={{ backgroundColor: color }} aria-current={slug === activeGoal ? 'page' : undefined}>
+            style={{ '--goal-color': color }} aria-current={slug === activeGoal ? 'page' : undefined}>
             <img src={`/goals/${slug}.webp`} loading="lazy" decoding="async" alt="" />
             <span>{title}</span>
             {slug === activeGoal && <Check aria-hidden="true" />}

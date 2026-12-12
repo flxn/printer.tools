@@ -33,18 +33,18 @@ const description = 'Frequently useful 3D printing resources from printer.tools:
   <div class="container mx-auto px-6 py-8">
     <Breadcrumbs items={[{ label: title }]} />
 
-    <section class="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
-      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-red-700">Commonly reached for</p>
-      <h1 class="text-3xl font-bold tracking-tight text-gray-950 md:text-5xl">Popular 3D printing resources</h1>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
+    <section class="mb-8 rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-red-700 dark:text-red-300">Commonly reached for</p>
+      <h1 class="text-3xl font-bold tracking-tight text-foreground md:text-5xl">Popular 3D printing resources</h1>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-subtle">
         A hand-picked front shelf for tools makers tend to look for first: slicers, calibration references, model libraries, CAD apps, and a few utilities that solve oddly specific jobs.
       </p>
     </section>
 
     {highlighted.length > 0 && (
-      <section class="mb-8 rounded-xl border border-orange-200 bg-orange-50 p-5">
-        <h2 class="text-lg font-semibold text-orange-950">Built around printer.tools</h2>
-        <p class="mt-1 text-sm text-orange-900">These are tools from this little ecosystem, not just outbound links.</p>
+      <section class="mb-8 rounded-xl border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950 p-5">
+        <h2 class="text-lg font-semibold text-orange-950 dark:text-orange-100">Built around printer.tools</h2>
+        <p class="mt-1 text-sm text-orange-900 dark:text-orange-100">These are tools from this little ecosystem, not just outbound links.</p>
         <div class="mt-4">
           <ResourceGrid resources={highlighted} />
         </div>

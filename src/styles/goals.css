@@ -16,8 +16,8 @@
   & .goals-expand { color: var(--blue); font-size: 13px; padding: 6px; gap: 4px; }
   & .goals-expand svg { width: 14px; height: 14px; }
   & [aria-expanded=true] svg { transform: rotate(180deg); }
-  & .goals-arrow { width: 32px; height: 32px; border-radius: 7px; background: white; border: 1px solid var(--hairline); }
-  & .goals-arrow:hover { color: var(--blue); background: #eaf3ff; }
+  & .goals-arrow { width: 32px; height: 32px; border-radius: 7px; background: var(--card); border: 1px solid var(--hairline); }
+  & .goals-arrow:hover { color: var(--blue); background: var(--hover); }
 }
 
 .goal-options {
@@ -45,7 +45,8 @@
   flex-direction: column;
   scroll-snap-align: start;
   border-radius: 12px;
-  background-image: radial-gradient(#21397214 .75px, transparent .9px);
+  background-color: var(--goal-color);
+  background-image: radial-gradient(var(--tile-dot) .75px, transparent .9px);
   background-size: 10px 10px;
   box-shadow: inset 0 0 0 1px #192e4a0a;
   padding: 9px 10px 10px;
@@ -57,7 +58,7 @@
     min-height: 0;
     object-fit: contain;
     padding-bottom: 7px;
-    filter: drop-shadow(0 6px 4px #35281823);
+    filter: drop-shadow(0 6px 4px var(--tile-shadow));
     transform: rotate(-5deg);
   }
   &:nth-child(even) img { transform: rotate(5deg); }
@@ -73,7 +74,17 @@
   }
   &[aria-current] { box-shadow: inset 0 0 0 2px var(--blue); }
   &:focus-visible { outline-offset: -3px; }
-  & svg { position: absolute; top: 7px; left: 7px; color: white; background: var(--blue); border-radius: 50%; width: 19px; height: 19px; padding: 3px; stroke-width: 3; }
+  & svg { position: absolute; top: 7px; left: 7px; color: white; background: var(--solid-blue); border-radius: 50%; width: 19px; height: 19px; padding: 3px; stroke-width: 3; }
+}
+
+.dark .directory .goal-tile {
+  background-color: var(--muted);
+  @supports (color: oklch(from white 32% c h)) {
+    background-color: oklch(from var(--goal-color) 32% calc(c * 1.2) h);
+  }
+  background-image: radial-gradient(var(--tile-dot) .75px, transparent .9px),
+    radial-gradient(ellipse at 50% 25%, color-mix(in srgb, var(--goal-color) 12%, transparent), transparent 80%);
+  background-size: 10px 10px, cover;
 }
 
 @media (prefers-reduced-motion: no-preference) {

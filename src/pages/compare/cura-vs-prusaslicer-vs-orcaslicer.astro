@@ -38,57 +38,57 @@ const faqs = [
   <div class="container mx-auto px-6 py-8">
     <Breadcrumbs items={[{ label: 'Compare' }, { label: title }]} />
 
-    <section class="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
-      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-700">Slicer bench notes</p>
-      <h1 class="text-3xl font-bold tracking-tight text-gray-950 md:text-5xl">Cura vs PrusaSlicer vs OrcaSlicer</h1>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-gray-600">
+    <section class="mb-8 rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-link">Slicer bench notes</p>
+      <h1 class="text-3xl font-bold tracking-tight text-foreground md:text-5xl">Cura vs PrusaSlicer vs OrcaSlicer</h1>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-subtle">
         There is no universal “best slicer.” The better question is which one matches your patience, printer profile, and appetite for tuning. Here is the short version before you spend an evening moving the same Benchy through three apps.
       </p>
     </section>
 
     <div class="mb-8 grid gap-4 lg:grid-cols-3">
       {slicers.map((slicer) => (
-        <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div class="rounded-2xl border border-border bg-card p-5 shadow-sm">
           <ResourceCard resource={slicer} compact />
-          <p class="mt-4 border-t border-gray-100 pt-4 text-sm leading-relaxed text-gray-700">{verdicts[slicer.slug]}</p>
+          <p class="mt-4 border-t border-muted pt-4 text-sm leading-relaxed text-copy">{verdicts[slicer.slug]}</p>
         </div>
       ))}
     </div>
 
-    <section class="mb-8 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div class="grid grid-cols-4 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+    <section class="mb-8 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div class="grid grid-cols-4 bg-soft text-xs font-semibold uppercase tracking-wide text-faint">
         <div class="p-3">Question</div>
         {slicers.map((slicer) => <div class="p-3">{slicer.name}</div>)}
       </div>
-      <div class="divide-y divide-gray-100 text-sm">
+      <div class="divide-y divide-muted text-sm">
         <div class="grid grid-cols-4">
-          <div class="p-3 font-medium text-gray-950">Best fit</div>
-          <div class="p-3 text-gray-700">First slicer, broad help, many printer profiles</div>
-          <div class="p-3 text-gray-700">Balanced control and clean defaults</div>
-          <div class="p-3 text-gray-700">Calibration-heavy tuning and newer workflows</div>
+          <div class="p-3 font-medium text-foreground">Best fit</div>
+          <div class="p-3 text-copy">First slicer, broad help, many printer profiles</div>
+          <div class="p-3 text-copy">Balanced control and clean defaults</div>
+          <div class="p-3 text-copy">Calibration-heavy tuning and newer workflows</div>
         </div>
         <div class="grid grid-cols-4">
-          <div class="p-3 font-medium text-gray-950">Learning curve</div>
-          <div class="p-3 text-gray-700">Gentle</div>
-          <div class="p-3 text-gray-700">Moderate</div>
-          <div class="p-3 text-gray-700">Moderate to advanced</div>
+          <div class="p-3 font-medium text-foreground">Learning curve</div>
+          <div class="p-3 text-copy">Gentle</div>
+          <div class="p-3 text-copy">Moderate</div>
+          <div class="p-3 text-copy">Moderate to advanced</div>
         </div>
         <div class="grid grid-cols-4">
-          <div class="p-3 font-medium text-gray-950">Platforms</div>
-          {slicers.map((slicer) => <div class="p-3 text-gray-700">{slicer.platforms.join(', ')}</div>)}
+          <div class="p-3 font-medium text-foreground">Platforms</div>
+          {slicers.map((slicer) => <div class="p-3 text-copy">{slicer.platforms.join(', ')}</div>)}
         </div>
         <div class="grid grid-cols-4">
-          <div class="p-3 font-medium text-gray-950">Price</div>
-          {slicers.map((slicer) => <div class="p-3 text-gray-700">{slicer.price}</div>)}
+          <div class="p-3 font-medium text-foreground">Price</div>
+          {slicers.map((slicer) => <div class="p-3 text-copy">{slicer.price}</div>)}
         </div>
       </div>
     </section>
 
     <section class="grid gap-4 md:grid-cols-3">
       {faqs.map((item) => (
-        <article class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <h2 class="font-semibold text-gray-950">{item.question}</h2>
-          <p class="mt-2 text-sm leading-relaxed text-gray-600">{item.answer}</p>
+        <article class="rounded-xl border border-border bg-card p-5 shadow-sm">
+          <h2 class="font-semibold text-foreground">{item.question}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-subtle">{item.answer}</p>
         </article>
       ))}
     </section>

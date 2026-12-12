@@ -11,6 +11,7 @@ It helps makers find the right resource, compare options, and save useful tools 
 - Browse by maker goal, from setting up a printer to organizing a Gridfinity drawer
 - Search across resource names, descriptions, and tags
 - Switch between compact cards and a sortable table
+- Follow the system theme or choose [dark mode](docs/screenshots/home-dark.png) or light mode in the header
 - Filter resources by category, platform, price, and saved status
 - Browse dedicated category, tag, and resource pages
 - Save favorites in the browser for quick access
