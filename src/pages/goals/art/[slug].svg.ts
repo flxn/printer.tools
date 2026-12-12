@@ -11,27 +11,32 @@ export function getStaticPaths() {
 }
 
 export const GET: APIRoute = async ({ props }) => {
-  const models = await Promise.all(props.models.map(async ({ slug }: { slug: string }) => {
+  const group: typeof goals = props.models;
+  const models = await Promise.all(group.map(async ({ slug }, index) => {
     const data = await sharp(`public/goals/${slug}.webp`).resize({ height: 150 })
       .webp({ quality: 72 }).toBuffer();
-    return `<image href="data:image/webp;base64,${data.toString('base64')}"/>`;
+    return `<image id="model-${index}" style="transform:rotate(${index % 2 ? 5 : -5}deg)" href="data:image/webp;base64,${data.toString('base64')}"/>`;
   }));
+
+  // WebKit ignores CSS x/y on SVG images. Position each model with native SVG
+  // coordinates and switch layouts without downloading the artwork twice.
+  const row = models.map((_, i) =>
+    `<use href="#model-${i}" x="${i * 25}%" y="7%"/>`);
+  const grid = models.map((_, i) =>
+    `<use href="#model-${i}" x="${Math.floor(i / 2) * 50}%" y="${i % 2 ? 55 : 3}%"/>`);
 
   return new Response(`<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
     <style>
-      image { width:calc(25% - 24px); height:calc(100% - 58px); y:9px; transform-box:fill-box; transform-origin:center; transform:rotate(-5deg) }
-      image:nth-of-type(even) { transform:rotate(5deg) }
-      image:nth-of-type(1) { x:8px }
-      image:nth-of-type(2) { x:calc(25% + 11px) }
-      image:nth-of-type(3) { x:calc(50% + 13px) }
-      image:nth-of-type(4) { x:calc(75% + 16px) }
+      image { width:25%; height:57%; transform-box:fill-box; transform-origin:center }
+      .grid { display:none }
       @media (max-aspect-ratio: 5/2) {
-        image { width:calc(50% - 22px); height:calc(50% - 54px); y:6px }
-        image:nth-of-type(even) { y:calc(50% + 10px) }
-        image:nth-of-type(-n+2) { x:9px }
-        image:nth-of-type(n+3) { x:calc(50% + 13px) }
+        image { width:50%; height:24% }
+        .row { display:none }
+        .grid { display:inline }
       }
     </style>
-    ${models.join('')}
+    <defs>${models.join('')}</defs>
+    <g class="row">${row.join('')}</g>
+    <g class="grid">${grid.join('')}</g>
   </svg>`, { headers: { 'Content-Type': 'image/svg+xml' } });
 };

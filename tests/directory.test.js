@@ -31,18 +31,26 @@ test('maker goals cover every tool and link to their own curated, indexable resu
   const covered = new Set();
   assert.equal(new Set(goals.map(goal => goal.slug)).size, goals.length);
 
-  for (const goal of goals) {
+  for (const [index, goal] of goals.entries()) {
     const path = goalPath(goal.slug);
     const page = read(`goals/${goal.slug}/index.html`);
     const url = `https://printer.tools${path}`;
     const image = `/goals/${goal.slug}.webp`;
     assert.ok(home.includes(`href="${path}"`), path);
-    const index = goals.indexOf(goal);
     const start = index - index % 4;
     if (start + 4 <= goals.length) {
       const sheet = `goals/art/${goals[start].slug}.svg`;
       assert.ok(home.includes(`src="/${sheet}"`), sheet);
-      assert.equal(read(sheet).match(/<image href="data:image\/webp;base64,/g)?.length, 4, sheet);
+      if (index === start) {
+        const svg = read(sheet);
+        assert.equal(svg.match(/<image [^>]*href="data:image\/webp;base64,/g)?.length, 4, sheet);
+        for (const layout of ['row', 'grid']) {
+          const group = svg.match(new RegExp(`<g class="${layout}">(.*?)</g>`))?.[1] ?? '';
+          const positions = [...group.matchAll(/<use href="#(model-\d+)" x="([\d.]+)%" y="([\d.]+)%"/g)];
+          assert.deepEqual(positions.map(m => m[1]), ['model-0', 'model-1', 'model-2', 'model-3'], sheet);
+          assert.equal(new Set(positions.map(m => `${m[2]},${m[3]}`)).size, 4, `Overlapping models in ${sheet} (${layout})`);
+        }
+      }
     } else {
       assert.ok(home.includes(`src="${image}"`), image);
     }
