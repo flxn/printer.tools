@@ -8,6 +8,8 @@ export const goals = [
       'perplexing-labs-gridfinity': 'Customize bins with magnet holes, stacking lips and label tabs.',
       tooltrace: 'Turn an overhead photo of your tools into fitted Gridfinity inserts.',
       'gridfinity-label-generator': 'Print bin labels with raised text and fastener symbols.',
+      pocketry: 'Trace a photo and cut pockets that match your own tools.',
+      'connector-foundry': 'Attach camera, bike or wall mounts to a Gridfinity base.',
     },
   },
   {
@@ -37,6 +39,7 @@ export const goals = [
       filamentcolors: 'Match a target color to measured swatches of printed filament.',
       'layer-lookup': 'Compare colors across brands and estimate how much of a spool remains.',
       kromacut: 'Preview the shades you can create by layering the filaments you own.',
+      'bare-box': 'Weigh a spool and find small prints for the last few grams.',
     },
   },
   {
@@ -57,6 +60,9 @@ export const goals = [
       qrcode2stl: 'Print a tag that links to a playlist or a personal message.',
       topotrail: 'Turn a shared hike into a printable relief map.',
       meshcast: 'Create a personalized stamp, name sign or cookie cutter.',
+      foreverse: 'Print a lamp with the night sky from a special date.',
+      'keychain-factory': 'Make a name keychain with an icon and two colors.',
+      '3d-layerart': 'Turn a picture into framed, layered wall art.',
     },
   },
   {
@@ -67,6 +73,7 @@ export const goals = [
       'meshy-ai': 'Start from a prompt or image to generate and texture a mesh.',
       hyper3d: 'Combine reference views to build a 3D prop or figure.',
       sloyd: 'Customize a generated object using adjustable templates.',
+      scribblecad: 'Draw a part by hand and mark up the generated CAD model.',
     },
   },
   {
@@ -74,6 +81,9 @@ export const goals = [
     tools: {
       map2model: 'Choose a real location and turn the surrounding landscape into a relief model.',
       topotrail: 'Use a GPS track to show a hiking or cycling route on printed terrain.',
+      '3dmap': 'Add buildings, roads and trees to a multicolor model of any place.',
+      trailprint3d: 'Choose the outline and map details around an imported GPX trail.',
+      framescapr: 'Find a finished miniature with a matching frame or request a new area.',
     },
   },
   {
@@ -88,6 +98,10 @@ export const goals = [
       autocad: 'Turn precise 2D profiles into solid geometry.',
       adam: 'Start a dimensioned model from a text description.',
       'zoo-text-to-cad': 'Describe a solid in words and continue editing it in CAD.',
+      solidcraft: 'Model a part on an editable timeline and send it to your slicer.',
+      scribblecad: 'Turn a sketch with dimensions into a STEP file.',
+      'connector-foundry': 'Combine ready-made mounts into a custom adapter.',
+      'actual3d-generator': 'Set the rows and columns of a flexible chainmail sheet.',
     },
   },
   {
@@ -97,6 +111,8 @@ export const goals = [
       orcaslicer: 'Run flow, temperature and pressure advance tests in your slicer.',
       'retraction-optimizer': 'Compare retraction speeds and distances on one test print.',
       machineblocks: 'Check stud fit and tune clearances for interlocking bricks.',
+      'temperature-tower-generator': 'Compare nozzle temperatures on a single labeled tower.',
+      'bare-box': 'Print a test strip to find the right clearance for a peg.',
     },
   },
   {
@@ -104,6 +120,7 @@ export const goals = [
     tools: {
       qrcode2stl: 'Create a Wi-Fi tag or turn a link into a raised QR code.',
       businesscard2stl: 'Add a QR code and contact details to a printable business card.',
+      'michaelq-qr-code-generator': 'Mount a QR code on a stand or add pockets for magnets.',
     },
   },
   {
@@ -113,6 +130,7 @@ export const goals = [
       muggen: 'Shape a clay mug with flutes, waves or dimples.',
       coaster2stl: 'Add raised or recessed patterns to a coaster.',
       blender: 'Sculpt a surface or displace geometry with a texture map.',
+      'wood-grain-studio': 'Turn a photo of wood into a two-color grain relief.',
     },
   },
   {
@@ -123,6 +141,10 @@ export const goals = [
       kromacut: 'Plan filament swaps for a single-nozzle photo print.',
       filamentcolors: 'Pick a palette from real filament swatches.',
       businesscard2stl: 'Export a card as separate parts for each color.',
+      '3dmap': 'Assign filament colors to buildings, water and terrain.',
+      lithochroma: 'Mix cyan, magenta, yellow and white into a full-color picture.',
+      '3d-layerart': 'Split artwork into a stack of single-color plates.',
+      'wood-grain-studio': 'Alternate two filaments to reveal a wood pattern.',
     },
   },
   {
@@ -131,6 +153,8 @@ export const goals = [
       itslitho: 'Set the shape and thickness of a lithophane for backlighting.',
       kromacut: 'Recreate an image in layers of different colored filaments.',
       meshcast: 'Generate a photo lithophane in the browser.',
+      lithochroma: 'Make a full-color lithophane with four filaments.',
+      '3d-layerart': 'Stack color plates in a frame for a paper-cut effect.',
     },
   },
   {
@@ -148,6 +172,9 @@ export const goals = [
       tooltrace: 'Trace outlines from a photo to create foam cutouts or printed inserts.',
       'perplexing-labs-gridfinity': 'Build a modular layout of bins, baseplates and boxes.',
       'gridfinity-label-generator': 'Make matching labels for small hardware and fasteners.',
+      pocketry: 'Lay out fitted pockets and finger cutouts for a set of tools.',
+      'modulith-planner': 'Plan a drawer unit and get its parts list and assembly steps.',
+      '3d-box-builder': 'Size a box with a hinge, sliding lid or drawers.',
     },
   },
   {
@@ -158,6 +185,7 @@ export const goals = [
       blender: 'Edit mesh geometry by hand before exporting the STL.',
       'model-spiralizer': 'Coil a long flexible strip so it fits on a smaller bed.',
       'prusa-slicer': 'Repair a model and inspect the result layer by layer.',
+      'bare-box': 'Extract one part or a whole build from a 3MF as STL.',
     },
   },
   {
@@ -168,6 +196,8 @@ export const goals = [
       'retraction-optimizer': 'Run a retraction test to narrow down stringing or gaps.',
       'teaching-tech-calibration': 'Check the printer settings behind a recurring defect.',
       orcaslicer: 'Compare temperatures and flow rates with built-in calibration prints.',
+      'temperature-tower-generator': 'Check whether a different temperature reduces stringing.',
+      'bare-box': 'Narrow down the cause of stringing with a two-tower test.',
     },
   },
   {
@@ -193,6 +223,8 @@ export const goals = [
       meshstep: 'Compare an STL surface to the original STEP geometry.',
       filasim: 'Estimate how orientation and infill affect deflection under load.',
       solidworks: 'Check how the part mates with neighboring components in an assembly.',
+      makersim: 'Compare how wall count, infill and orientation change the flex.',
+      'bare-box': 'Test five hole sizes for a peg on one printed strip.',
     },
   },
   {
