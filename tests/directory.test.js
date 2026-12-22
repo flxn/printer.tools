@@ -69,6 +69,25 @@ test('maker goals cover every tool and link to their own curated, indexable resu
   assert.deepEqual(covered, new Set(resources.map(tool => tool.slug)));
 });
 
+test('the timeline lists every tool once under its added date, newest first', () => {
+  const page = read('new/index.html');
+  const tools = [...page.matchAll(/<time datetime="([^"]+)"|<a\b[^>]*\bhref="\/tools\/([^/"]+)\/"/g)];
+  const listed = [];
+  let date;
+  for (const [, day, slug] of tools) {
+    if (day) {
+      assert.ok(!date || day < date, `${day} follows ${date}`);
+      date = day;
+    } else listed.push([slug, date]);
+  }
+  assert.equal(listed.length, resources.length);
+  assert.deepEqual(new Map(listed), new Map(resources.map(tool => [tool.slug, tool.added])));
+  for (const { slug, added } of resources) {
+    assert.equal(new Date(added).toISOString().slice(0, 10), added, slug);
+  }
+  assert.ok(read('sitemap-0.xml').includes('<loc>https://printer.tools/new/</loc>'));
+});
+
 test('agent discovery and search expose the published directory', () => {
   const home = read('index.html');
   assert.match(home, /<link rel="ard" href="\/\.well-known\/ard\.json"/);

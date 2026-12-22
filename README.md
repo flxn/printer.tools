@@ -13,6 +13,7 @@ It helps makers find the right resource, compare options, and save useful tools 
 - Switch between compact cards and a sortable table
 - Follow the system theme or choose [dark mode](docs/screenshots/home-dark.png) or light mode in the header
 - Filter resources by category, platform, price, and saved status
+- See what was added and when on the What's new timeline
 - Browse dedicated category, tag, and resource pages
 - Save favorites in the browser for quick access
 - Like resources and see popular picks
@@ -47,13 +48,13 @@ The local site runs at [http://localhost:4321](http://localhost:4321).
 | --- | --- |
 | `yarn dev` | Start the local development server |
 | `yarn build` | Build the production site in `dist/` |
-| `node --test tests/directory.test.js` | Check tool coverage, goal pages, images, articles, canonical URLs and the sitemap after building |
+| `node --test tests/directory.test.js` | Check tool coverage, goal pages, images, articles, added dates, canonical URLs and the sitemap after building |
 | `yarn preview` | Preview the production build |
 | `yarn astro ...` | Run Astro CLI commands |
 
 ## Add or update a resource
 
-Resource data lives in [`src/data/resources.js`](src/data/resources.js). Each entry can include its name, links, descriptions, category, price, platforms, tags, icon, and screenshot.
+Resource data lives in [`src/data/resources.js`](src/data/resources.js). Each entry needs an `added` date (`YYYY-MM-DD`), which places it on the [What's new](https://printer.tools/new) timeline. It can include its name, links, descriptions, category, price, platforms, tags, icon, and screenshot.
 
 Keep the matching article in `src/content/<folder>/<slug>.md`. The directory preview reads that article from the built detail page. Use `directoryGroup` to override the directory grouping while retaining the original category page.
 

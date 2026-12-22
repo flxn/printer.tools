@@ -2,7 +2,7 @@
 
 ## Project Snapshot
 - Astro 5 + React islands + Tailwind CSS 4; Node adapter builds a standalone server (see `astro.config.mjs`).
-- Core dataset lives in `src/data/resources.js`; each entry needs unique `id` and `slug`, pricing string, platform list, `tags`, optional `madeByMe` flag.
+- Core dataset lives in `src/data/resources.js`; each entry needs unique `id` and `slug`, an `added` date (`YYYY-MM-DD`, shown on `/new`), pricing string, platform list, `tags`, optional `madeByMe` flag.
 - Matching long-form copy sits in `src/content/**` markdown. `src/pages/tools/[slug].astro` glob-matches by slug fragment, so keep filenames aligned (e.g. `src/content/slicers/cura.md`).
 - Global layout/SEO handled in `src/layouts/Layout.astro` via `astro-seo`; it injects structured data, Umami analytics, and Google Ads—preserve these when editing head markup.
 

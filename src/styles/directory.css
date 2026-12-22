@@ -74,6 +74,8 @@
   & .search-field input { min-width: 0; width: 100%; height: 100%; outline: 0; color: var(--ink); font-size: 15px; }
   & input::placeholder { color: var(--secondary-text); }
   & kbd { font-size: 13px; padding: 1px 6px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--card); }
+  & .whats-new { white-space: nowrap; font-weight: 600; }
+  & .whats-new:hover { color: var(--blue); }
   & .saved, & .suggest { white-space: nowrap; min-height: 37px; font-weight: 600; }
   & .saved-count { font-size: 12px; padding: 2px 6px; border-radius: 5px; background: var(--switch-track); color: var(--secondary-ink); }
   & .suggest { background: var(--solid-blue); color: white; padding: 0 14px; border-radius: 8px; }
@@ -236,7 +238,7 @@ html:has(.tool-preview[open]) { overflow: hidden; }
 @media (max-width: 1000px) {
   .directory {
     & .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    & .mast .suggest { display: none; }
+    & .mast .suggest, & kbd { display: none; }
     & .mast > a:first-child img { width: 140px; }
     & th, & td { padding: 6px 8px; font-size: 13px; }
     & th:last-child { width: 80px; }
@@ -250,9 +252,9 @@ html:has(.tool-preview[open]) { overflow: hidden; }
   .directory {
     & .saved { margin-left: auto; }
     & .mast { flex-wrap: wrap; justify-content: space-between; gap: 9px; padding-block: 10px; }
-    & .search-field { order: 3; flex-basis: 100%; }
+    & .search-field { order: 3; flex-basis: calc(100% - 100px); }
+    & .whats-new { order: 4; }
     & .search-field input { font-size: 16px; }
-    & kbd { display: none; }
     & .toolbar { gap: 6px; }
     & .directory-filter { flex: 1; }
     & .directory-filter:nth-of-type(2) { flex: 1.32; }

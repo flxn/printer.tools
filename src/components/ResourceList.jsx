@@ -267,6 +267,7 @@ export default function ResourceList({ resources, groups, goals, activeGoal }) {
               value={q} onChange={event => update({ q: event.target.value })} />
             <kbd>/</kbd>
           </form>
+          <a className="whats-new" href="/new/">What's new</a>
           <button className="saved" aria-pressed={!!saved} onClick={() => browse({ saved: saved ? '' : '1' })}>
             <Star /> <span className="saved-label">Saved</span> <span className="saved-count">{favorites.length}</span>
           </button>

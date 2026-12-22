@@ -12,6 +12,7 @@ export const GET: APIRoute = ({ site }) => new Response([
   '',
   `- [Search tools](${site}): Filter by category, platform or price.`,
   `- [Catalog](${new URL('/catalog.json', site)}): JSON with tool details and goals keyed by tool slug.`,
+  `- [What's new](${new URL('/new/', site)}): Timeline of added tools, newest first.`,
   '',
   '## Maker goals',
   '',

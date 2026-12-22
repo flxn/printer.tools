@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SeoJsonLd from '../components/SeoJsonLd.astro';
+import { resources } from '../data/resources.js';
+import { breadcrumbSchema, itemListSchema } from '../utils/structured-data';
+import { toolPath } from '@/utils/seo';
+import { thumbnail } from '@/utils/thumbnail';
+
+const title = "What's new";
+const description = 'A timeline of every 3D printing tool, generator, guide and model library added to Printer.tools, newest first.';
+
+for (const { slug, added } of resources) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(added ?? '')) throw new Error(`"${slug}" needs an added date (YYYY-MM-DD) in resources.js`);
+}
+const newest = resources.toSorted((a, b) => b.added.localeCompare(a.added));
+const years = Map.groupBy(newest, tool => tool.added.slice(0, 4));
+const formatDay = (date: string) =>
+  new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<Layout title={`${title} in 3D printing tools`} {description} keywords={['new 3D printing tools', 'latest 3D printing software', '3D printing tool updates']}>
+  <SeoJsonLd data={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: title, url: '/new/' }])} />
+  <SeoJsonLd data={itemListSchema(title, description, '/new/', newest)} />
+
+  <div class="mx-auto max-w-4xl">
+    <Breadcrumbs items={[{ label: title }]} />
+    <h1 class="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{title}</h1>
+
+    {[...years].map(([year, tools]) => (
+      <section class="mt-8" aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`} class="mb-4 text-xl font-bold text-foreground">{year}</h2>
+        <ol>
+          {[...Map.groupBy(tools, tool => tool.added)].map(([date, added]) => (
+            <li class="group/day grid grid-cols-[1rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[4rem_1rem_minmax(0,1fr)] sm:gap-x-4">
+              <h3 class="col-start-2 row-start-1 mb-2 text-sm font-semibold leading-5 text-copy sm:col-start-1 sm:mb-0 sm:mt-4 sm:text-right">
+                <time datetime={date}>{formatDay(date)}</time>
+              </h3>
+              <div aria-hidden="true" class="relative col-start-1 row-span-2 row-start-1 sm:col-start-2 sm:row-span-1">
+                <span class="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-gray-300 group-first/day:top-2.5 group-last/day:bottom-auto group-last/day:h-2.5 group-only/day:hidden dark:bg-slate-600 sm:group-first/day:top-6.5 sm:group-last/day:h-6.5"></span>
+                <span class="absolute left-1/2 top-1 size-3 -translate-x-1/2 rounded-full border-2 border-link bg-card sm:top-5"></span>
+              </div>
+              <ul class="col-start-2 mb-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:col-start-3">
+                {added.map(tool => (
+                  <li>
+                    <a href={toolPath(tool.slug)} class="group flex min-h-13 items-center gap-3 px-4 py-2.5 hover:bg-soft focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-link">
+                      <img src={thumbnail(tool.icon)} alt="" width="28" height="28" loading="lazy" class="size-7 shrink-0 object-contain" />
+                      <span class="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
+                        <span class="block font-semibold text-foreground group-hover:text-link sm:w-60 sm:shrink-0">{tool.name}</span>
+                        <span class="block text-sm text-subtle">{tool.shortDescription}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Layout>
